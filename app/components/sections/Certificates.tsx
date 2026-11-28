@@ -43,9 +43,9 @@ function CertificateCard({
       type="button"
       onClick={onOpen}
       aria-label={`Certificate: ${t(certificate.title)}`}
-      className="group glass block h-full w-full overflow-hidden rounded-3xl text-left transition hover:border-teal/50 hover:shadow-teal-glow"
+      className="group glass flex h-full w-full flex-col overflow-hidden rounded-3xl text-left transition hover:border-teal/50 hover:shadow-teal-glow"
     >
-      <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-surface p-5">
+      <div className="relative flex aspect-[1.414/1] w-full shrink-0 items-center justify-center overflow-hidden bg-surface">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(212,184,134,0.12),transparent_65%)]" />
         {certificate.type === "image" ? (
           <div
@@ -85,16 +85,16 @@ function CertificateCard({
         </span>
       </div>
 
-      <div className="p-6">
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
         <div className="flex min-w-0 items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-teal">
-          <span>{certificate.year}</span>
-          <span className="h-px w-6 bg-gold/40" />
+          <span className="shrink-0">{certificate.year}</span>
+          <span className="h-px w-6 shrink-0 bg-gold/40" />
           <span className="min-w-0 truncate text-muted">{t(certificate.issuer)}</span>
         </div>
-        <h3 className="mt-3 font-display text-2xl leading-snug text-foreground">
+        <h3 className="mt-3 line-clamp-2 min-h-[4.25rem] break-words font-display text-2xl leading-snug text-foreground">
           {t(certificate.title)}
         </h3>
-        <p className="mt-3 line-clamp-2 text-sm leading-6 text-muted">
+        <p className="mt-2 line-clamp-2 min-h-[3rem] text-sm leading-6 text-muted">
           {t(certificate.description)}
         </p>
       </div>
@@ -126,7 +126,7 @@ export default function Certificates() {
           description={t(copy.description)}
         />
 
-        <Stagger className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3" step={0.12}>
+        <Stagger className="mt-14 grid auto-rows-fr gap-6 md:grid-cols-2 lg:grid-cols-3" step={0.12}>
           {visible.map((certificate) => (
             <StaggerItem key={certificate.id} className="min-w-0">
               <CertificateCard
