@@ -458,39 +458,9 @@ const buildBandGeometry = (count: number) => {
   return geometry;
 };
 
-const buildEnvironment = (renderer: THREE.WebGLRenderer) => {
-  const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0.035, 0.035, 0.04);
-  const geometry = new THREE.PlaneGeometry(1, 1);
-  const materials: THREE.Material[] = [];
-  const panel = (intensity: number, position: [number, number, number], scale: [number, number], rotation = 0) => {
-    const material = new THREE.MeshBasicMaterial({
-      color: new THREE.Color(intensity, intensity, intensity),
-      side: THREE.DoubleSide
-    });
-    materials.push(material);
-    const mesh = new THREE.Mesh(geometry, material);
-    mesh.position.set(...position);
-    mesh.scale.set(scale[0], scale[1], 1);
-    mesh.lookAt(0, 0, 0);
-    mesh.rotateZ(rotation);
-    scene.add(mesh);
-  };
-  panel(2.6, [0, 4.5, 8], [9, 4]);
-  panel(6, [-5.5, 0.5, 7], [0.9, 14]);
-  panel(4, [5, -0.5, 8], [0.6, 14]);
-  panel(3.5, [0, -1, 9], [24, 0.35], Math.PI / 3);
-  panel(2.5, [1, 2.5, 9], [24, 0.2], Math.PI / 3);
-  panel(1.4, [0, 6, -6], [12, 4]);
-  panel(0.5, [0, -7, 1], [16, 6]);
-  panel(0.9, [8, 0, -2], [4, 10]);
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const target = pmrem.fromScene(scene, 0.035);
-  pmrem.dispose();
-  geometry.dispose();
-  materials.forEach(material => material.dispose());
-  return target;
-};
+/* Lights below replace the old PMREM studio environment. Generating that
+   environment compiled a large shader graph and blocked the main thread for
+   roughly half a second on modest hardware. */
 
 const makeCanvasTexture = (canvas: HTMLCanvasElement, anisotropy: number) => {
   const texture = new THREE.CanvasTexture(canvas);
@@ -931,7 +901,7 @@ const Lanyard = ({
 
     let renderer: THREE.WebGLRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+      renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, powerPreference: 'default' });
     } catch {
       return undefined;
     }
@@ -946,8 +916,7 @@ const Lanyard = ({
 
     const anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
     const scene = new THREE.Scene();
-    const environment = buildEnvironment(renderer);
-    scene.environment = environment.texture;
+    scene.environment = null;
     const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 200);
     const keyLight = new THREE.DirectionalLight(0xffffff, 1.6);
     keyLight.position.set(-2.5, 4, 6);
@@ -984,28 +953,28 @@ const Lanyard = ({
         .replace('#include <opaque_fragment>', `${FOIL_FRAGMENT_BODY}\n#include <opaque_fragment>`);
     };
 
-    const frontMaterial = new THREE.MeshPhysicalMaterial({
+    const frontMaterial = new THREE.MeshStandardMaterial({
       map: frontTexture,
       normalMap: grain,
       normalScale: new THREE.Vector2(0.06, 0.06)
     });
-    const backMaterial = new THREE.MeshPhysicalMaterial({
+    const backMaterial = new THREE.MeshStandardMaterial({
       map: backTexture,
       normalMap: grain,
       normalScale: new THREE.Vector2(0.06, 0.06)
     });
     frontMaterial.onBeforeCompile = injectFoil;
     backMaterial.onBeforeCompile = injectFoil;
-    const edgeMaterial = new THREE.MeshPhysicalMaterial();
-    const metalMaterial = new THREE.MeshStandardMaterial({ metalness: 1 });
-    const bandMaterial = new THREE.MeshPhysicalMaterial({
+    const edgeMaterial = new THREE.MeshStandardMaterial();
+    const metalMaterial = new THREE.MeshStandardMaterial({
+      metalness: 0.45,
+      roughness: 0.22,
+    });
+    const bandMaterial = new THREE.MeshStandardMaterial({
       map: strapTexture,
       normalMap: weave,
       normalScale: new THREE.Vector2(0.7, 0.7),
       roughness: 0.68,
-      sheen: 1,
-      sheenRoughness: 0.42,
-      sheenColor: new THREE.Color(0.32, 0.32, 0.34),
       side: THREE.DoubleSide
     });
 
@@ -1159,17 +1128,12 @@ const Lanyard = ({
       [frontMaterial, backMaterial].forEach(material => {
         material.roughness = finish.roughness;
         material.metalness = finish.metalness;
-        material.clearcoat = finish.clearcoat;
-        material.clearcoatRoughness = finish.clearcoatRoughness;
-        material.anisotropy = finish.anisotropy;
       });
       foilUniforms.foilStrength.value = finish.foil;
       foilUniforms.foilAspect.value = layout.height / layout.width;
       edgeMaterial.color.setRGB(card[0] * 0.92, card[1] * 0.92, card[2] * 0.92, THREE.SRGBColorSpace);
       edgeMaterial.roughness = Math.min(finish.roughness, 0.35);
       edgeMaterial.metalness = finish.metalness;
-      edgeMaterial.clearcoat = 1;
-      edgeMaterial.clearcoatRoughness = 0.08;
       const metalLook = METALS[s.metal] || METALS.silver;
       metalMaterial.color.set(metalLook.color);
       metalMaterial.roughness = metalLook.roughness;
@@ -1415,7 +1379,7 @@ const Lanyard = ({
     const resize = () => {
       view.width = Math.max(1, container.clientWidth);
       view.height = Math.max(1, container.clientHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
       renderer.setSize(view.width, view.height, false);
       apply();
       render();
@@ -1452,7 +1416,6 @@ const Lanyard = ({
       [bodyMesh, frontMesh, backMesh, ring, clampMesh, eyelet, band].forEach(mesh => mesh.geometry?.dispose());
       [frontMaterial, backMaterial, edgeMaterial, metalMaterial, bandMaterial].forEach(material => material.dispose());
       [frontTexture, backTexture, strapTexture, grain, weave].forEach(texture => texture.dispose());
-      environment.dispose();
       renderer.dispose();
       if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
     };

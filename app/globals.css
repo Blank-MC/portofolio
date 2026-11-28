@@ -165,17 +165,15 @@ section[id]::before {
   background: var(--surface);
   border: 1px solid var(--border-subtle);
   box-shadow: inset 0 1px 0 rgba(243, 241, 237, 0.035);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
 }
 
 .glass-strong {
   background: var(--surface-hover);
   border: 1px solid var(--border-subtle);
   box-shadow: inset 0 1px 0 rgba(243, 241, 237, 0.05);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
 }
+/* No backdrop-filter here: the surfaces are solid, so blurring the
+   backdrop only costs GPU time without changing the result. */
 
 .hairline {
   border-color: var(--border-subtle);
@@ -199,20 +197,22 @@ section[id]::before {
 }
 
 /* Global film grain. Positioning/opacity are set in layout.tsx so the
-   lightweight static texture survives Performance mode. */
+   lightweight static texture survives Performance mode. Normal blending
+   keeps the fixed full-viewport layer cheap to composite. */
 .noise-overlay {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
-  mix-blend-mode: soft-light;
 }
 
 /* Very slow depth shift for ambient glows only. */
+/* Translation only: scaling a blurred layer forces Chrome to re-rasterize
+   the blur every frame, which is the expensive part. */
 @keyframes ambient-drift {
   0%,
   100% {
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translate3d(0, -14px, 0) scale(1.04);
+    transform: translate3d(0, -12px, 0);
   }
 }
 

@@ -31,14 +31,31 @@ export function ExperienceProvider({ children }: { children: React.ReactNode }) 
     const stored = window.localStorage.getItem(STORAGE_KEY);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const connection = (
-      navigator as Navigator & { connection?: { saveData?: boolean } }
+      navigator as Navigator & {
+        connection?: { saveData?: boolean; effectiveType?: string };
+      }
     ).connection;
+    const deviceMemory = (navigator as Navigator & { deviceMemory?: number })
+      .deviceMemory;
+    // Touch devices and narrow viewports start in Performance mode: mobile
+    // GPUs pay much more for the Three.js card and fixed blurred layers.
+    // The toggle still lets anyone opt into Full on the same device.
+    const mobile =
+      window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768;
+    const slowNetwork = ["slow-2g", "2g"].includes(
+      connection?.effectiveType ?? ""
+    );
     const lowPower =
-      (navigator.hardwareConcurrency ?? 8) <= 4 || Boolean(connection?.saveData);
+      mobile ||
+      reduced ||
+      (navigator.hardwareConcurrency ?? 8) <= 6 ||
+      (deviceMemory !== undefined && deviceMemory <= 4) ||
+      Boolean(connection?.saveData) ||
+      slowNetwork;
     const initial: ExperienceMode =
       stored === "full" || stored === "performance"
         ? stored
-        : reduced || lowPower
+        : lowPower
           ? "performance"
           : "full";
     setMode(initial);

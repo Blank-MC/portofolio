@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useEffect, useState } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { FaArrowDown, FaGithub, FaInstagram, FaEnvelope, FaWhatsapp } from "react-icons/fa";
 import RotatingText from "../RotatingText/RotatingText";
@@ -71,6 +72,26 @@ export default function Hero() {
   const { t } = useLocale();
   const { scrollY } = useScroll();
   const parallax = useTransform(scrollY, [0, 700], [0, -80]);
+  const [lanyardReady, setLanyardReady] = useState(false);
+
+  // Three.js setup is a ~1s main-thread task. Let the page paint and become
+  // interactive first, then swap the static card for the live one on idle.
+  useEffect(() => {
+    if (!isFull || !ready) return;
+    let idleId = 0;
+    let timerId = 0;
+    if (typeof window.requestIdleCallback === "function") {
+      idleId = window.requestIdleCallback(() => setLanyardReady(true), {
+        timeout: 1800,
+      });
+    } else {
+      timerId = window.setTimeout(() => setLanyardReady(true), 1200);
+    }
+    return () => {
+      if (idleId) window.cancelIdleCallback(idleId);
+      if (timerId) window.clearTimeout(timerId);
+    };
+  }, [isFull, ready]);
 
   return (
     <section id="home" className="relative overflow-hidden pb-20 pt-32 sm:pt-40">
@@ -199,7 +220,7 @@ export default function Hero() {
               <div className="absolute h-[240px] w-[240px] rounded-full border border-dashed border-border-subtle sm:h-[310px] sm:w-[310px]" />
               <div className="absolute h-[300px] w-[300px] rounded-full bg-teal-deep/15 blur-3xl sm:h-[380px] sm:w-[380px]" />
             </div>
-            {isFull && ready ? (
+            {isFull && ready && lanyardReady ? (
               <Lanyard
                 frontImage="/card-front.png"
                 backImage="/card-back.png"
