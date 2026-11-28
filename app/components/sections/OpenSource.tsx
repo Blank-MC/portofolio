@@ -6,6 +6,7 @@ import {
   FaExternalLinkAlt,
   FaGithub,
   FaStar,
+  FaArrowRight,
 } from "react-icons/fa";
 import SectionHeading from "../ui/SectionHeading";
 import { Reveal, Stagger, StaggerItem } from "../ui/Primitives";
@@ -27,8 +28,9 @@ interface Repo {
   archived: boolean;
 }
 
-const CACHE_KEY = "rezya-github-repos";
+const CACHE_KEY = "rezya-github-repos-v2";
 const CACHE_TTL = 1000 * 60 * 30;
+const INITIAL_VISIBLE = 6;
 
 const copy = {
   eyebrow: L("Open Source", "Open Source"),
@@ -45,6 +47,9 @@ const copy = {
   ),
   profile: L("Buka profil GitHub", "Open GitHub profile"),
   noDescription: L("Belum ada deskripsi untuk repo ini.", "No description for this repo yet."),
+  showAll: L("Lihat semua repo", "View all repos"),
+  showLess: L("Tampilkan lebih sedikit", "Show fewer repos"),
+  more: L("repo lagi", "more repos"),
 };
 
 const languageColors: Record<string, string> = {
@@ -148,8 +153,10 @@ function RepoCard({ repo }: { repo: Repo }) {
 export default function OpenSource() {
   const { t } = useLocale();
   const [repos, setRepos] = useState<Repo[]>([]);
+  const [showAll, setShowAll] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+  const visibleRepos = showAll ? repos : repos.slice(0, INITIAL_VISIBLE);
 
   useEffect(() => {
     let cancelled = false;
@@ -178,7 +185,7 @@ export default function OpenSource() {
       .then((data) => {
         const curated = data
           .filter((repo) => !repo.fork && !repo.archived)
-          .slice(0, 6);
+          .slice(0, 30);
         if (cancelled) return;
         setRepos(curated);
         try {
@@ -245,11 +252,28 @@ export default function OpenSource() {
               </div>
             </Reveal>
           ) : repos.length ? (
-            <Stagger className="grid gap-5 md:grid-cols-2 lg:grid-cols-3" step={0.08}>
-              {repos.map((repo) => (
-                <RepoCard key={repo.id} repo={repo} />
-              ))}
-            </Stagger>
+            <>
+              <Stagger className="grid gap-5 md:grid-cols-2 lg:grid-cols-3" step={0.08}>
+                {visibleRepos.map((repo) => (
+                  <RepoCard key={repo.id} repo={repo} />
+                ))}
+              </Stagger>
+              {repos.length > INITIAL_VISIBLE && (
+                <div className="mt-8 flex justify-center">
+                  <button
+                    type="button"
+                    onClick={() => setShowAll((value) => !value)}
+                    aria-expanded={showAll}
+                    className="tap-target inline-flex items-center gap-2 rounded-full border border-gold/25 px-5 text-xs font-semibold text-gold transition hover:border-gold hover:bg-gold/10"
+                  >
+                    {showAll
+                      ? t(copy.showLess)
+                      : `${repos.length - INITIAL_VISIBLE} ${t(copy.more)} · ${t(copy.showAll)}`}
+                    <FaArrowRight className={showAll ? "rotate-90" : ""} />
+                  </button>
+                </div>
+              )}
+            </>
           ) : (
             <Reveal>
               <div className="glass rounded-3xl px-6 py-14 text-center text-sm text-muted">

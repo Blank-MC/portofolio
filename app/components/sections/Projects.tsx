@@ -31,7 +31,12 @@ const copy = {
     "projects shown · click a card for details"
   ),
   openProject: L("Lihat detail proyek", "View project details"),
+  showAll: L("Lihat semua proyek", "View all projects"),
+  showLess: L("Tampilkan lebih sedikit", "Show fewer projects"),
+  more: L("proyek lagi", "more projects"),
 };
+
+const INITIAL_VISIBLE = 6;
 
 const categoryLabels: Record<"All" | ProjectCategory, Localized> = {
   All: L("Semua", "All"),
@@ -144,6 +149,7 @@ export default function Projects() {
   const { isFull } = useExperience();
   const { t } = useLocale();
   const [filter, setFilter] = useState<"All" | ProjectCategory>("All");
+  const [showAll, setShowAll] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
   const filtered = useMemo(
@@ -153,6 +159,7 @@ export default function Projects() {
         : projects.filter((project) => project.category === filter),
     [filter]
   );
+  const visible = showAll ? filtered : filtered.slice(0, INITIAL_VISIBLE);
 
   const selected = projects.find((project) => project.id === selectedId) ?? null;
   const step = useCallback(
@@ -183,7 +190,10 @@ export default function Projects() {
                 <button
                   key={category}
                   type="button"
-                  onClick={() => setFilter(category)}
+                  onClick={() => {
+                    setFilter(category);
+                    setShowAll(false);
+                  }}
                   className={`tap-target relative rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
                     filter === category
                       ? "border-transparent text-obsidian"
@@ -209,7 +219,7 @@ export default function Projects() {
           className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3"
         >
           <AnimatePresence mode="popLayout">
-            {filtered.map((project) => (
+            {visible.map((project) => (
               <StaggerItem
                 key={project.id}
                 layout
@@ -222,9 +232,24 @@ export default function Projects() {
         </motion.div>
 
         <Reveal>
-          <p className="mt-10 text-center text-xs text-muted">
-            {filtered.length} {t(copy.showing)}
-          </p>
+          <div className="mt-10 flex flex-col items-center gap-4">
+            <p className="text-center text-xs text-muted">
+              {visible.length} / {filtered.length} {t(copy.showing)}
+            </p>
+            {filtered.length > INITIAL_VISIBLE && (
+              <button
+                type="button"
+                onClick={() => setShowAll((value) => !value)}
+                aria-expanded={showAll}
+                className="tap-target inline-flex items-center gap-2 rounded-full border border-gold/25 px-5 text-xs font-semibold text-gold transition hover:border-gold hover:bg-gold/10"
+              >
+                {showAll
+                  ? t(copy.showLess)
+                  : `${filtered.length - INITIAL_VISIBLE} ${t(copy.more)} · ${t(copy.showAll)}`}
+                <FaArrowRight className={showAll ? "rotate-90" : ""} />
+              </button>
+            )}
+          </div>
         </Reveal>
       </div>
 

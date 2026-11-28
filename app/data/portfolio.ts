@@ -74,7 +74,7 @@ export const profile = {
 
 export const stats = [
   { value: 8, suffix: "+", label: L("Project selesai", "Projects completed") },
-  { value: 4, suffix: "", label: L("Sertifikat diraih", "Certificates earned") },
+  { value: 5, suffix: "", label: L("Sertifikat diraih", "Certificates earned") },
   { value: 2, suffix: "+", label: L("Tahun pengalaman kerja", "Years of professional experience") },
 ];
 
@@ -416,6 +416,25 @@ export const projects: Project[] = [
 ];
 
 export const certificates: Certificate[] = [
+  {
+    id: "gdgoc-tech-talk",
+    title: L(
+      "Sertifikat Peserta: Tech Talk #1 Build Daily Solutions with Gemini Canvas",
+      "Certificate of Attendance: Tech Talk #1 Build Daily Solutions with Gemini Canvas"
+    ),
+    issuer: L(
+      "Google Developer Group BINUS University Online",
+      "Google Developer Group BINUS University Online"
+    ),
+    year: "2026",
+    type: "image",
+    file: "/assets/certificates/GDGOC.webp",
+    credential: "22 November 2026",
+    description: L(
+      "Sertifikat kehadiran untuk Tech Talk #1: Build Daily Solutions with Gemini Canvas yang diselenggarakan oleh Google Developer Group BINUS University Online pada 22 November 2026.",
+      "Certificate of attendance for Tech Talk #1: Build Daily Solutions with Gemini Canvas, hosted by Google Developer Group BINUS University Online on 22 November 2026."
+    ),
+  },
   {
     id: "ccit",
     title: L("Juara 3: Lomba Project Competition", "3rd Place: Project Competition"),

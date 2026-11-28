@@ -77,10 +77,10 @@ function CertificateCard({
       </div>
 
       <div className="p-6">
-        <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-teal">
+        <div className="flex min-w-0 items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-teal">
           <span>{certificate.year}</span>
           <span className="h-px w-6 bg-gold/40" />
-          <span className="truncate text-muted">{t(certificate.issuer)}</span>
+          <span className="min-w-0 truncate text-muted">{t(certificate.issuer)}</span>
         </div>
         <h3 className="mt-3 font-display text-2xl leading-snug text-foreground">
           {t(certificate.title)}
@@ -115,7 +115,7 @@ export default function Certificates() {
 
         <Stagger className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3" step={0.12}>
           {certificates.map((certificate) => (
-            <StaggerItem key={certificate.id}>
+            <StaggerItem key={certificate.id} className="min-w-0">
               <CertificateCard
                 certificate={certificate}
                 onOpen={() => setSelectedId(certificate.id)}
