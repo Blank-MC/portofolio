@@ -264,6 +264,26 @@ section[id]:not(#home)::after,
   );
 }
 
+/* ─── Touch readability on small screens ───────────────────────── */
+@media (max-width: 640px) {
+  /* The compact 9-12px labels look sharp on desktop but read as noise on a
+     phone. Keep the tracking and colors, only lift the size floor. */
+  .text-\[9px\],
+  .text-\[10px\],
+  .text-\[11px\] {
+    font-size: 12px;
+  }
+  .text-xs {
+    font-size: 13px;
+  }
+
+  /* Shared floor for controls that would otherwise be 30-40px tall. */
+  .tap-target {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
 /* ─── Performance mode ──────────────────────────────────────────── */
 html[data-mode="performance"] .fx-only {
   display: none !important;

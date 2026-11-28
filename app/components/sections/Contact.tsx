@@ -97,7 +97,7 @@ export default function Contact() {
                 type="button"
                 onClick={copyEmail}
                 aria-label={t(copy.copyEmail)}
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold text-obsidian transition hover:bg-gold-hover"
+                className="tap-target flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold text-obsidian transition hover:bg-gold-hover"
               >
                 {copied ? <FaCheck /> : <FaCopy />}
               </button>

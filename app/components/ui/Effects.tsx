@@ -63,7 +63,7 @@ export function ModeToggle() {
               onClick={() => setMode(value)}
               aria-pressed={active}
               title={value === "full" ? t(copy.enableFull) : t(copy.disableFull)}
-              className={`relative flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold transition-colors sm:px-4 ${
+              className={`tap-target relative flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold transition-colors sm:px-4 ${
                 active ? "text-obsidian" : "text-muted hover:text-foreground"
               }`}
             >
@@ -295,7 +295,7 @@ export function BackToTop() {
           initial={{ opacity: 0, scale: 0.6 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.6 }}
-          className="glass-strong fixed bottom-24 left-5 z-[90] flex h-10 w-10 items-center justify-center rounded-full text-gold transition hover:text-gold-hover sm:bottom-5 sm:left-5"
+          className="tap-target glass-strong fixed bottom-24 left-5 z-[90] flex h-10 w-10 items-center justify-center rounded-full text-gold transition hover:text-gold-hover sm:bottom-5 sm:left-5"
         >
           <FaArrowUp />
         </motion.button>

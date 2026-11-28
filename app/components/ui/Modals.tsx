@@ -163,7 +163,7 @@ export function ProjectModal({
               type="button"
               onClick={onClose}
               aria-label={t(copy.close)}
-              className="absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-gold/20 bg-surface/80 text-foreground transition hover:border-gold hover:text-gold"
+              className="tap-target absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-gold/20 bg-surface/80 text-foreground transition hover:border-gold hover:text-gold"
             >
               <FaTimes />
             </button>
@@ -204,7 +204,7 @@ export function ProjectModal({
                       onClick={() =>
                         setActive((i) => (i - 1 + project.gallery.length) % project.gallery.length)
                       }
-                      className="absolute left-2 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-gold/20 bg-surface/80 text-gold transition hover:bg-gold hover:text-obsidian sm:left-7"
+                      className="tap-target absolute left-2 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-gold/20 bg-surface/80 text-gold transition hover:bg-gold hover:text-obsidian sm:left-7"
                     >
                       <FaArrowLeft />
                     </button>
@@ -212,7 +212,7 @@ export function ProjectModal({
                       type="button"
                       aria-label={t(copy.nextImage)}
                       onClick={() => setActive((i) => (i + 1) % project.gallery.length)}
-                      className="absolute right-2 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-gold/20 bg-surface/80 text-gold transition hover:bg-gold hover:text-obsidian sm:right-7"
+                      className="tap-target absolute right-2 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-gold/20 bg-surface/80 text-gold transition hover:bg-gold hover:text-obsidian sm:right-7"
                     >
                       <FaArrowRight />
                     </button>
@@ -265,7 +265,7 @@ export function ProjectModal({
                     <button
                       type="button"
                       onClick={onPrev}
-                      className="flex h-10 w-10 items-center justify-center rounded-full border border-gold/20 text-gold transition hover:bg-gold/10"
+                      className="tap-target flex h-10 w-10 items-center justify-center rounded-full border border-gold/20 text-gold transition hover:bg-gold/10"
                       aria-label={t(copy.prevProject)}
                     >
                       <FaArrowLeft />
@@ -273,7 +273,7 @@ export function ProjectModal({
                     <button
                       type="button"
                       onClick={onNext}
-                      className="flex h-10 w-10 items-center justify-center rounded-full border border-gold/20 text-gold transition hover:bg-gold/10"
+                      className="tap-target flex h-10 w-10 items-center justify-center rounded-full border border-gold/20 text-gold transition hover:bg-gold/10"
                       aria-label={t(copy.nextProject)}
                     >
                       <FaArrowRight />
@@ -394,7 +394,7 @@ export function CertificateModal({
                 type="button"
                 onClick={onClose}
                 aria-label={t(copy.close)}
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold/20 text-foreground transition hover:border-gold hover:text-gold"
+                className="tap-target flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold/20 text-foreground transition hover:border-gold hover:text-gold"
               >
                 <FaTimes />
               </button>

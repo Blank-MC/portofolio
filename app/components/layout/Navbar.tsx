@@ -32,7 +32,7 @@ function LanguageSwitch({ compact = false }: { compact?: boolean }) {
           type="button"
           onClick={() => setLocale(value)}
           aria-pressed={locale === value}
-          className={`relative rounded-full px-2.5 py-1 text-[10px] font-bold uppercase transition-colors ${
+          className={`tap-target relative rounded-full px-2.5 py-1 text-[10px] font-bold uppercase transition-colors ${
             locale === value ? "text-obsidian" : "text-muted hover:text-foreground"
           }`}
         >
@@ -103,7 +103,7 @@ export default function Navbar() {
       }`}
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-12">
-        <a href="#home" className="group flex items-center gap-3" aria-label="Rezya.dev">
+        <a href="#home" className="tap-target group flex items-center gap-3" aria-label="Rezya.dev">
           <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-gold/40 bg-gold/5 font-display text-lg text-gold transition group-hover:bg-gold group-hover:text-obsidian">
             RA
           </span>
@@ -153,7 +153,7 @@ export default function Navbar() {
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((value) => !value)}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-gold/20 text-gold xl:hidden"
+            className="tap-target flex h-10 w-10 items-center justify-center rounded-full border border-gold/20 text-gold xl:hidden"
           >
             {open ? <FaTimes /> : <FaBars />}
           </button>
@@ -194,7 +194,7 @@ export default function Navbar() {
                     download
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-2 rounded-full bg-gold px-5 py-3 text-xs font-bold text-obsidian"
+                    className="tap-target flex items-center gap-2 rounded-full bg-gold px-5 py-3 text-xs font-bold text-obsidian"
                   >
                     <FaDownload />
                     {t(L("Unduh CV", "Download CV"))}
