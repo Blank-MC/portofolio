@@ -19,7 +19,16 @@ const copy = {
   ),
   pdfTitle: L("Project Competition", "Project Competition"),
   pdfRank: L("Juara 3 · 2023", "3rd Place · 2023"),
+  showing: L(
+    "sertifikat ditampilkan · klik kartu untuk melihat detail",
+    "certificates shown · click a card for details"
+  ),
+  showAll: L("Lihat semua sertifikat", "View all certificates"),
+  showLess: L("Tampilkan lebih sedikit", "Show fewer certificates"),
+  more: L("sertifikat lagi", "more"),
 };
+
+const INITIAL_VISIBLE = 6;
 
 function CertificateCard({
   certificate,
@@ -95,7 +104,11 @@ function CertificateCard({
 
 export default function Certificates() {
   const { t } = useLocale();
+  const [showAll, setShowAll] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const visible = showAll
+    ? certificates
+    : certificates.slice(0, INITIAL_VISIBLE);
   const selected = certificates.find((item) => item.id === selectedId) ?? null;
   const step = () => {
     const index = certificates.findIndex((item) => item.id === selectedId);
@@ -114,7 +127,7 @@ export default function Certificates() {
         />
 
         <Stagger className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3" step={0.12}>
-          {certificates.map((certificate) => (
+          {visible.map((certificate) => (
             <StaggerItem key={certificate.id} className="min-w-0">
               <CertificateCard
                 certificate={certificate}
@@ -123,6 +136,25 @@ export default function Certificates() {
             </StaggerItem>
           ))}
         </Stagger>
+
+        <div className="mt-10 flex flex-col items-center gap-4">
+          <p className="text-center text-xs text-muted">
+            {visible.length} / {certificates.length} {t(copy.showing)}
+          </p>
+          {certificates.length > INITIAL_VISIBLE && (
+            <button
+              type="button"
+              onClick={() => setShowAll((value) => !value)}
+              aria-expanded={showAll}
+              className="tap-target inline-flex items-center gap-2 rounded-full border border-gold/25 px-5 text-xs font-semibold text-gold transition hover:border-gold hover:bg-gold/10"
+            >
+              {showAll
+                ? t(copy.showLess)
+                : `${certificates.length - INITIAL_VISIBLE} ${t(copy.more)} · ${t(copy.showAll)}`}
+              <FaArrowRight className={showAll ? "rotate-90" : ""} />
+            </button>
+          )}
+        </div>
       </div>
 
       <CertificateModal

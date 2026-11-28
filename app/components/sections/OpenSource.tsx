@@ -49,7 +49,7 @@ const copy = {
   noDescription: L("Belum ada deskripsi untuk repo ini.", "No description for this repo yet."),
   showAll: L("Lihat semua repo", "View all repos"),
   showLess: L("Tampilkan lebih sedikit", "Show fewer repos"),
-  more: L("repo lagi", "more repos"),
+  more: L("repo lagi", "more"),
 };
 
 const languageColors: Record<string, string> = {

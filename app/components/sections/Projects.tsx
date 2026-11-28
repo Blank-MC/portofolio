@@ -33,7 +33,7 @@ const copy = {
   openProject: L("Lihat detail proyek", "View project details"),
   showAll: L("Lihat semua proyek", "View all projects"),
   showLess: L("Tampilkan lebih sedikit", "Show fewer projects"),
-  more: L("proyek lagi", "more projects"),
+  more: L("proyek lagi", "more"),
 };
 
 const INITIAL_VISIBLE = 6;
