@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { FaArrowDown, FaGithub, FaInstagram, FaEnvelope, FaWhatsapp } from "react-icons/fa";
@@ -45,8 +46,14 @@ function StaticIdCard() {
         </div>
         <div>
           <div className="mb-5 h-28 w-28 rounded-full bg-gradient-to-br from-gold/40 via-gold/10 to-transparent p-[1px]">
-            <div className="flex h-full w-full items-center justify-center rounded-full bg-surface font-display text-5xl text-gold">
-              R
+            <div className="relative h-full w-full overflow-hidden rounded-full bg-surface">
+              <Image
+                src="/foto-profil.webp"
+                alt="Rezya Indy Saputra"
+                fill
+                sizes="112px"
+                className="object-cover"
+              />
             </div>
           </div>
           <p className="font-display text-3xl leading-none text-foreground">Rezya</p>
@@ -222,8 +229,8 @@ export default function Hero() {
             </div>
             {isFull && ready && lanyardReady ? (
               <Lanyard
-                frontImage="/card-front.png"
-                backImage="/card-back.png"
+                frontImage="/card-front-design.webp"
+                backImage="/card-back-design.webp"
                 strapImage="/band.png"
                 imageFit="cover"
                 cardColor={palette.foreground}

@@ -920,9 +920,10 @@ const Lanyard = ({
     const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 200);
     const keyLight = new THREE.DirectionalLight(0xffffff, 1.6);
     keyLight.position.set(-2.5, 4, 6);
-    const fillLight = new THREE.DirectionalLight(0xffffff, 0.35);
+    const fillLight = new THREE.DirectionalLight(0xffffff, 0.5);
     fillLight.position.set(3, -1, 4);
-    scene.add(keyLight, fillLight);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.45);
+    scene.add(keyLight, fillLight, ambientLight);
 
     const imageCache = new Map<string, Promise<HTMLImageElement | null>>();
     const images: Images = { front: null, back: null, strap: null };
@@ -955,11 +956,17 @@ const Lanyard = ({
 
     const frontMaterial = new THREE.MeshStandardMaterial({
       map: frontTexture,
+      emissiveMap: frontTexture,
+      emissive: new THREE.Color(0xffffff),
+      emissiveIntensity: 0.25,
       normalMap: grain,
       normalScale: new THREE.Vector2(0.06, 0.06)
     });
     const backMaterial = new THREE.MeshStandardMaterial({
       map: backTexture,
+      emissiveMap: backTexture,
+      emissive: new THREE.Color(0xffffff),
+      emissiveIntensity: 0.25,
       normalMap: grain,
       normalScale: new THREE.Vector2(0.06, 0.06)
     });
