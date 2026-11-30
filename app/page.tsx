@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import Lenis from "lenis";
+import type Lenis from "lenis";
 import { MotionConfig } from "motion/react";
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
@@ -25,27 +25,35 @@ function Portfolio() {
 
   useEffect(() => {
     if (mode !== "full") return;
-    const lenis = new Lenis({
-      duration: 0.9,
-      smoothWheel: true,
-      wheelMultiplier: 0.9,
-      touchMultiplier: 1.2,
-      anchors: true,
-    });
+    let disposed = false;
     let frame = 0;
-    const raf = (time: number) => {
-      lenis.raf(time);
+    let lenis: Lenis | undefined;
+
+    void import("lenis").then(({ default: LenisModule }) => {
+      if (disposed) return;
+      lenis = new LenisModule({
+        duration: 0.9,
+        smoothWheel: true,
+        wheelMultiplier: 0.9,
+        touchMultiplier: 1.2,
+        anchors: true,
+      });
+      (
+        window as Window & {
+          __lenis?: { scrollTo: (target: number, options?: { duration?: number }) => void };
+        }
+      ).__lenis = lenis;
+      const raf = (time: number) => {
+        lenis?.raf(time);
+        frame = window.requestAnimationFrame(raf);
+      };
       frame = window.requestAnimationFrame(raf);
-    };
-    frame = window.requestAnimationFrame(raf);
-    (
-      window as Window & {
-        __lenis?: { scrollTo: (target: number, options?: { duration?: number }) => void };
-      }
-    ).__lenis = lenis;
+    });
+
     return () => {
+      disposed = true;
       window.cancelAnimationFrame(frame);
-      lenis.destroy();
+      lenis?.destroy();
       delete (
         window as Window & {
           __lenis?: { scrollTo: (target: number, options?: { duration?: number }) => void };
