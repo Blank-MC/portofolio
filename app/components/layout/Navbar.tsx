@@ -103,7 +103,7 @@ export default function Navbar() {
       }`}
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-12">
-        <a href="#home" className="tap-target group flex items-center gap-3" aria-label="Rezya.dev">
+        <a href="#home" className="tap-target group flex items-center gap-3">
           <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-gold/40 bg-gold/5 font-display text-lg text-gold transition group-hover:bg-gold group-hover:text-obsidian">
             RA
           </span>

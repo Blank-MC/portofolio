@@ -42,7 +42,6 @@ function CertificateCard({
     <button
       type="button"
       onClick={onOpen}
-      aria-label={`Certificate: ${t(certificate.title)}`}
       className="group glass flex h-full w-full flex-col overflow-hidden rounded-3xl text-left transition hover:border-teal/50 hover:shadow-teal-glow"
     >
       <div className="relative flex aspect-[1.414/1] w-full shrink-0 items-center justify-center overflow-hidden bg-surface">

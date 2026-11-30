@@ -83,7 +83,6 @@ function ProjectCard({
           });
         }}
         onPointerLeave={() => api.start({ rx: 0, ry: 0 })}
-        aria-label={`${t(copy.openProject)}: ${project.title}`}
         className="group block h-full w-full text-left"
       >
         <animated.div
