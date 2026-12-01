@@ -151,7 +151,7 @@ export default function Contact() {
               download
               target="_blank"
               rel="noreferrer"
-              className="mt-10 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-teal/80 underline decoration-teal/30 underline-offset-8 transition hover:text-teal"
+              className="tap-target mt-10 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-teal/80 underline decoration-teal/30 underline-offset-8 transition hover:text-teal"
             >
               {t(copy.cv)}
             </a>

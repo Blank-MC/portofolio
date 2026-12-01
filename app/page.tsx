@@ -21,10 +21,10 @@ import {
 import { LocaleProvider } from "./lib/i18n";
 
 function Portfolio() {
-  const { isFull } = useExperience();
+  const { mode } = useExperience();
 
   useEffect(() => {
-    if (!isFull) return;
+    if (mode !== "full") return;
     let disposed = false;
     let frame = 0;
     let lenis: Lenis | undefined;
@@ -60,10 +60,10 @@ function Portfolio() {
         }
       ).__lenis;
     };
-  }, [isFull]);
+  }, [mode]);
 
   return (
-    <MotionConfig reducedMotion={isFull ? "never" : "always"}>
+    <MotionConfig reducedMotion={mode === "performance" ? "always" : "never"}>
       <div className="relative min-h-screen bg-obsidian text-foreground">
         <ScrollProgress />
         <Navbar />

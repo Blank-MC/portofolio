@@ -23,13 +23,12 @@ const copy = {
   mode: L("Mode tampilan", "Display mode"),
   enableFull: L("Aktifkan semua efek", "Enable all effects"),
   disableFull: L("Matikan efek berat", "Turn off heavy effects"),
-  fullUnavailable: L("Tidak tersedia di perangkat ini", "Not available on this device"),
   backToTop: L("Kembali ke atas", "Back to top"),
 };
 
 /* ─── Mode toggle ───────────────────────────────────────────────── */
 export function ModeToggle() {
-  const { mode, setMode, canUseFull } = useExperience();
+  const { mode, setMode } = useExperience();
   const { t } = useLocale();
   const options = [
     { value: "performance" as const, label: t(copy.performance), icon: FaLeaf },
@@ -57,27 +56,15 @@ export function ModeToggle() {
       >
         {options.map(({ value, label, icon: Icon }) => {
           const active = mode === value;
-          const disabled = value === "full" && !canUseFull;
           return (
             <button
               key={value}
               type="button"
-              onClick={() => !disabled && setMode(value)}
-              disabled={disabled}
+              onClick={() => setMode(value)}
               aria-pressed={active}
-              title={
-                disabled
-                  ? t(copy.fullUnavailable)
-                  : value === "full"
-                    ? t(copy.enableFull)
-                    : t(copy.disableFull)
-              }
+              title={value === "full" ? t(copy.enableFull) : t(copy.disableFull)}
               className={`tap-target relative flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold transition-colors sm:px-4 ${
-                disabled
-                  ? "cursor-not-allowed opacity-40"
-                  : active
-                    ? "text-obsidian"
-                    : "text-muted hover:text-foreground"
+                active ? "text-obsidian" : "text-muted hover:text-foreground"
               }`}
             >
               {active && (
@@ -250,8 +237,6 @@ export function ParticleField() {
       document.removeEventListener("pointerleave", onLeave);
     };
   }, [isFull]);
-
-  if (!isFull) return null;
 
   return (
     <canvas

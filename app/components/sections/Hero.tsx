@@ -275,7 +275,7 @@ export default function Hero() {
       <motion.a
         href="#about"
         aria-label={t(copy.scrollDown)}
-        className="fx-only absolute bottom-7 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-gold/60 md:flex"
+        className="tap-target fx-only absolute bottom-7 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-gold/60 md:flex"
         animate={{ y: [0, 8, 0] }}
         transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
       >

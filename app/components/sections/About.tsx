@@ -55,7 +55,7 @@ export default function About() {
         <div className="mt-14 grid items-center gap-14 lg:grid-cols-[0.85fr_1.15fr]">
           <Reveal>
             <div className="relative mx-auto flex h-[360px] w-full max-w-[380px] items-center justify-center sm:h-[440px]">
-              <div aria-hidden="true" className="pointer-events-none absolute inset-0 select-none">
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 select-none overflow-hidden">
                 <div className="absolute inset-4 rounded-full border border-border-subtle" />
                 <div className="absolute inset-14 rounded-full border border-dashed border-border-subtle" />
                 <div className="absolute left-0 top-1/2 h-px w-full bg-border-subtle" />
