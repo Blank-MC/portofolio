@@ -14,6 +14,7 @@ export type ExperienceMode = "full" | "performance";
 interface ExperienceContextValue {
   mode: ExperienceMode;
   isFull: boolean;
+  canUseFull: boolean;
   ready: boolean;
   setMode: (mode: ExperienceMode) => void;
   toggle: () => void;
@@ -25,7 +26,11 @@ const ExperienceContext = createContext<ExperienceContextValue | null>(null);
 
 export function ExperienceProvider({ children }: { children: React.ReactNode }) {
   const [mode, setMode] = useState<ExperienceMode>("full");
+  const [canUseFull, setCanUseFull] = useState(true);
   const [ready, setReady] = useState(false);
+
+  const effectiveFull = mode === "full" && canUseFull;
+  const effectiveMode: ExperienceMode = effectiveFull ? "full" : "performance";
 
   useEffect(() => {
     const stored = window.localStorage.getItem(STORAGE_KEY);
@@ -37,9 +42,8 @@ export function ExperienceProvider({ children }: { children: React.ReactNode }) 
     ).connection;
     const deviceMemory = (navigator as Navigator & { deviceMemory?: number })
       .deviceMemory;
-    // Touch devices and narrow viewports start in Performance mode: mobile
-    // GPUs pay much more for the Three.js card and fixed blurred layers.
-    // The toggle still lets anyone opt into Full on the same device.
+    // Touch devices, narrow viewports, and low-power hardware skip heavy
+    // effects entirely. Full mode is only available where it stays smooth.
     const mobile =
       window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768;
     const slowNetwork = ["slow-2g", "2g"].includes(
@@ -52,34 +56,43 @@ export function ExperienceProvider({ children }: { children: React.ReactNode }) 
       (deviceMemory !== undefined && deviceMemory <= 4) ||
       Boolean(connection?.saveData) ||
       slowNetwork;
+    const capable = !lowPower;
     const initial: ExperienceMode =
-      stored === "full" || stored === "performance"
-        ? stored
-        : lowPower
-          ? "performance"
-          : "full";
+      capable && stored !== "performance" ? "full" : "performance";
+
+    setCanUseFull(capable);
     setMode(initial);
     setReady(true);
   }, []);
 
   useEffect(() => {
-    document.documentElement.dataset.mode = mode;
-    if (ready) window.localStorage.setItem(STORAGE_KEY, mode);
-  }, [mode, ready]);
+    document.documentElement.dataset.mode = effectiveMode;
+    if (ready) window.localStorage.setItem(STORAGE_KEY, effectiveMode);
+  }, [effectiveMode, ready]);
+
+  const selectMode = useCallback(
+    (next: ExperienceMode) => {
+      if (next === "full" && !canUseFull) return;
+      setMode(next);
+    },
+    [canUseFull]
+  );
 
   const toggle = useCallback(() => {
+    if (!canUseFull) return;
     setMode((current) => (current === "full" ? "performance" : "full"));
-  }, []);
+  }, [canUseFull]);
 
   const value = useMemo(
     () => ({
-      mode,
-      isFull: mode === "full",
+      mode: effectiveMode,
+      isFull: effectiveFull,
+      canUseFull,
       ready,
-      setMode,
+      setMode: selectMode,
       toggle,
     }),
-    [mode, ready, toggle]
+    [effectiveFull, canUseFull, ready, selectMode, toggle]
   );
 
   return (

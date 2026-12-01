@@ -265,9 +265,9 @@ section[id]:not(#home)::after,
 }
 
 /* ─── Touch readability on small screens ───────────────────────── */
-@media (max-width: 640px) {
+@media (max-width: 640px), (pointer: coarse) {
   /* The compact 9-12px labels look sharp on desktop but read as noise on a
-     phone. Keep the tracking and colors, only lift the size floor. */
+     phone or tablet. Keep the tracking and colors, only lift the size floor. */
   .text-\[9px\],
   .text-\[10px\],
   .text-\[11px\] {
